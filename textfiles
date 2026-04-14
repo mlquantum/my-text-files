@@ -1,0 +1,1159 @@
+############################################################
+# 1. ONE-SAMPLE Z TEST (Manual Calculation - Left Tailed)
+############################################################
+
+# Given sample statistics
+xbar <- 970          # Sample mean
+mu0 <- 1000          # Hypothesized population mean
+s <- 120             # Sample standard deviation
+n <- 80              # Sample size
+
+# Compute Z test statistic
+z <- (xbar - mu0) / (s / sqrt(n))
+z
+
+# Compute p-value (left-tailed test)
+pnorm(z)
+
+
+############################################################
+# PRACTICAL APPROACH USING t-test (Approximation for Z-test)
+############################################################
+
+# Generate sample data
+x <- rnorm(80, mean = 970, sd = 120)
+
+# Perform one-sample t-test
+t.test(x, mu = 1000, alternative = "less")
+
+
+############################################################
+# VISUALIZATION: ONE-SAMPLE Z TEST (LEFT-TAILED)
+############################################################
+
+# Generate Z values and corresponding density
+z_vals <- seq(-4, 1, length = 1000)
+dens <- dnorm(z_vals)
+
+# Plot normal curve
+plot(z_vals, dens, type = "l", lwd = 2,
+     main = "One-Sample Z Test (Left-Tailed)",
+     xlab = "Z", ylab = "Density")
+
+# Critical value at alpha = 0.05
+z_crit <- -1.645
+
+# Shade left critical region
+z_left <- z_vals[z_vals <= z_crit]
+dens_left <- dnorm(z_left)
+
+polygon(c(z_left, rev(z_left)),
+        c(dens_left, rep(0, length(dens_left))),
+        col = "lightcoral", border = NA)
+
+# Draw observed Z value
+abline(v = z, col = "blue", lwd = 2)
+
+# Add legend
+legend("topright",
+       legend = c("Critical region", "Observed Z"),
+       fill = c("lightcoral", NA),
+       border = c(NA, NA),
+       lwd = c(NA, 2),
+       col = c(NA, "blue"))
+
+
+############################################################
+# 2. TWO-SAMPLE Z TEST (Manual Calculation - Two Tailed)
+############################################################
+
+# Given sample statistics
+xbar1 <- 72; xbar2 <- 68   # Sample means
+s1 <- 10; s2 <- 12         # Standard deviations
+n1 <- 60; n2 <- 55         # Sample sizes
+
+# Compute Z statistic
+z <- (xbar1 - xbar2) / sqrt((s1^2/n1) + (s2^2/n2))
+z
+
+# Compute p-value (two-tailed)
+2 * (1 - pnorm(abs(z)))
+
+
+############################################################
+# PRACTICAL APPROACH USING t-test
+############################################################
+
+# Generate sample data
+x1 <- rnorm(60, mean = 72, sd = 10)
+x2 <- rnorm(55, mean = 68, sd = 12)
+
+# Perform two-sample t-test
+t.test(x1, x2, alternative = "two.sided")
+
+
+############################################################
+# VISUALIZATION: TWO-TAILED Z TEST
+############################################################
+
+# Generate Z values
+z_vals <- seq(-4, 4, length = 1000)
+dens <- dnorm(z_vals)
+
+# Plot normal curve
+plot(z_vals, dens, type = "l", lwd = 2,
+     main = "Two-Sample Z Test (Two-Tailed)",
+     xlab = "Z", ylab = "Density")
+
+# Critical value
+z_crit <- 1.96
+
+# Shade left critical region
+z_left <- z_vals[z_vals <= -z_crit]
+dens_left <- dnorm(z_left)
+
+polygon(c(z_left, rev(z_left)),
+        c(dens_left, rep(0, length(dens_left))),
+        col = "lightcoral", border = NA)
+
+# Shade right critical region
+z_right <- z_vals[z_vals >= z_crit]
+dens_right <- dnorm(z_right)
+
+polygon(c(z_right, rev(z_right)),
+        c(dens_right, rep(0, length(dens_right))),
+        col = "lightcoral", border = NA)
+
+# Draw observed Z
+abline(v = z, col = "blue", lwd = 2)
+
+# Legend
+legend("topright",
+       legend = c("Critical region", "Observed Z"),
+       fill = c("lightcoral", NA),
+       border = c(NA, NA),
+       lwd = c(NA, 2),
+       col = c(NA, "blue"))
+
+
+############################################################
+# 3. ONE-SAMPLE PROPORTION TEST (Manual - Left Tailed)
+############################################################
+
+# Given data
+x <- 220          # Number of successes
+n <- 400          # Sample size
+p0 <- 0.60        # Hypothesized proportion
+
+# Sample proportion
+phat <- x / n
+
+# Compute Z statistic
+z <- (phat - p0) / sqrt(p0 * (1 - p0) / n)
+z
+
+# Compute p-value (left-tailed)
+pnorm(z)
+
+
+############################################################
+# VISUALIZATION: ONE-SAMPLE PROPORTION TEST
+############################################################
+
+# Generate Z values
+z_vals <- seq(-4, 1, length = 1000)
+dens <- dnorm(z_vals)
+
+# Plot curve
+plot(z_vals, dens, type = "l", lwd = 2,
+     main = "One-Sample Proportion Z Test (Left-Tailed)",
+     xlab = "Z", ylab = "Density")
+
+# Critical value
+z_crit <- -1.645
+
+# Shade left region
+z_left <- z_vals[z_vals <= z_crit]
+dens_left <- dnorm(z_left)
+
+polygon(c(z_left, rev(z_left)),
+        c(dens_left, rep(0, length(dens_left))),
+        col = "lightcoral", border = NA)
+
+# Observed Z
+abline(v = z, col = "blue", lwd = 2)
+
+# Legend
+legend("topright",
+       legend = c("Critical region", "Observed Z"),
+       fill = c("lightcoral", NA),
+       border = c(NA, NA),
+       lwd = c(NA, 2),
+       col = c(NA, "blue"))
+
+
+############################################################
+# 4. TWO-SAMPLE PROPORTION TEST (Manual - Two Tailed)
+############################################################
+
+# Given data
+x1 <- 45; n1 <- 300
+x2 <- 60; n2 <- 250
+
+# Sample proportions
+p1 <- x1 / n1
+p2 <- x2 / n2
+
+# Pooled proportion
+p_pool <- (x1 + x2) / (n1 + n2)
+
+# Compute Z statistic
+z <- (p1 - p2) / sqrt(p_pool * (1 - p_pool) * (1/n1 + 1/n2))
+z
+
+# Compute p-value (two-tailed)
+2 * (1 - pnorm(abs(z)))
+
+
+############################################################
+# VISUALIZATION: TWO-SAMPLE PROPORTION TEST
+############################################################
+
+# Generate Z values
+z_vals <- seq(-4, 4, length = 1000)
+dens <- dnorm(z_vals)
+
+# Plot curve
+plot(z_vals, dens, type = "l", lwd = 2,
+     main = "Two-Sample Proportion Z Test",
+     xlab = "Z", ylab = "Density")
+
+# Critical value
+z_crit <- 1.96
+
+# Shade left region
+z_left <- z_vals[z_vals <= -z_crit]
+dens_left <- dnorm(z_left)
+
+polygon(c(z_left, rev(z_left)),
+        c(dens_left, rep(0, length(dens_left))),
+        col = "lightcoral", border = NA)
+
+# Shade right region
+z_right <- z_vals[z_vals >= z_crit]
+dens_right <- dnorm(z_right)
+
+polygon(c(z_right, rev(z_right)),
+        c(dens_right, rep(0, length(dens_right))),
+        col = "lightcoral", border = NA)
+
+# Observed Z
+abline(v = z, col = "blue", lwd = 2)
+
+# Legend
+legend("topright",
+       legend = c("Critical region", "Observed Z"),
+       fill = c("lightcoral", NA),
+       border = c(NA, NA),
+       lwd = c(NA, 2),
+       col = c(NA, "blue"))
+
+
+############################################################
+# 1. INDEPENDENT TWO-SAMPLE t-TEST
+############################################################
+
+# Given two independent samples
+sample1 = c(19,17,15,21,16,18,16,14)
+sample1
+
+sample2 = c(15,14,15,19,15,18,16,20)
+sample2
+
+# Perform two-sample t-test (default: two-tailed, unequal variance)
+t = t.test(sample1, sample2)
+t
+
+# Extract calculated t-statistic
+cv = t$statistic
+cv
+
+# Critical value (two-tailed, alpha = 0.05, df = 14)
+tv = qt(0.975, 14)
+tv
+
+# Decision rule using critical value method
+if(cv <= tv){
+  print("accept h0")
+} else {
+  print("reject h0")
+}
+
+# Extract degrees of freedom
+df = t$parameter
+
+
+############################################################
+# VISUALIZATION: REJECTION REGION FOR TWO-TAILED t-TEST
+############################################################
+
+# Generate sequence of t values
+x = seq(-4, 4, length = 1000)
+
+# t distribution density
+y = dt(x, df)
+
+# Plot t distribution curve
+plot(x, y, type = "l", lwd = 2,
+     main = "Rejection Region for Two-Tailed t-Test (df = 14)",
+     xlab = "t value", ylab = "Density")
+
+# Shade left rejection region
+x_left = seq(-4, -tv, length = 1000)
+y_left = dt(x_left, df)
+polygon(c(-4, x_left, -tv),
+        c(0, y_left, 0),
+        col = "red")
+
+# Shade right rejection region
+x_right = seq(tv, 4, length = 1000)
+y_right = dt(x_right, df)
+polygon(c(tv, x_right, 4),
+        c(0, y_right, 0),
+        col = "blue")
+
+# Draw critical value lines
+abline(v = c(-tv, tv), lty = 2, lwd = 2)
+
+# Add labels for critical values
+text(-tv, 0.05, paste("-tv =", round(-tv,3)), pos = 2)
+text(tv, 0.05, paste("tv =", round(tv,3)), pos = 4)
+
+
+############################################################
+# 2. PAIRED t-TEST
+############################################################
+
+# Before-after type paired data
+test1 = c(19,17,19,20,16,18,22,19)
+test1
+
+test2 = c(18,21,16,19,20,15,22,14)
+test2
+
+# Perform paired t-test
+t = t.test(test1, test2, paired = TRUE)
+t
+
+# Significance level
+alpha = 0.05
+
+# Extract test statistic
+cv = t$statistic
+cv
+
+# Extract p-value
+tv = t$p.value
+tv
+
+# Decision rule using p-value method
+if(tv > alpha){
+  print("accept h0")
+} else {
+  print("reject h0")
+}
+
+
+############################################################
+# VISUALIZATION: PAIRED t-TEST REJECTION REGION
+############################################################
+
+# Generate t distribution curve
+x = seq(-4, 4, length = 1000)
+y = dt(x, df)
+
+# Plot distribution
+plot(x, y, type = "l", lwd = 2,
+     main = "Rejection Region - Paired t-Test",
+     xlab = "t value", ylab = "Density")
+
+# NOTE: Here tv is p-value (not critical value, but used for visualization)
+
+# Shade left rejection region
+x_left = seq(-4, -tv, length = 100)
+y_left = dt(x_left, df)
+polygon(c(x_left, -tv), c(y_left, 0), col = "red")
+
+# Shade right rejection region
+x_right = seq(tv, 4, length = 100)
+y_right = dt(x_right, df)
+polygon(c(tv, x_right), c(0, y_right), col = "red")
+
+# Draw reference lines
+abline(v = c(-tv, tv), col = "blue", lwd = 2, lty = 2)
+
+# Draw observed t-statistic
+abline(v = cv, col = "darkgreen", lwd = 2)
+
+# Add legend
+legend("topright",
+       legend = c("Rejection Region", "Critical Values", "Test Statistic"),
+       col = c("red", "blue", "darkgreen"),
+       lwd = 2,
+       lty = c(1,2,1))
+
+
+############################################################
+# F-TEST (VARIANCE TEST - TWO-TAILED)
+############################################################
+
+# Given sample variances and sample sizes
+s1_sq <- 25      # Variance of sample 1
+s2_sq <- 10      # Variance of sample 2
+n1 <- 10         # Sample size 1
+n2 <- 12         # Sample size 2
+alpha <- 0.05    # Significance level
+
+# Compute F test statistic
+f_cal <- s1_sq / s2_sq
+f_cal
+
+# Degrees of freedom
+df1 <- n1 - 1    # Numerator df
+df2 <- n2 - 1    # Denominator df
+
+# Critical values for two-tailed test
+f_upper <- qf(1 - alpha/2, df1, df2)        # Upper critical value
+f_lower <- 1 / qf(1 - alpha/2, df2, df1)    # Lower critical value
+
+f_lower
+f_upper
+
+############################################################
+# DECISION RULE (CRITICAL VALUE METHOD)
+############################################################
+
+# Reject H0 if F falls in rejection region
+if(f_cal < f_lower | f_cal > f_upper){
+  print("Reject H0: Variances are significantly different")
+} else {
+  print("Accept H0: No significant difference in variances")
+}
+
+############################################################
+# VISUALIZATION: F DISTRIBUTION WITH REJECTION REGIONS
+############################################################
+
+# Generate F distribution values
+x <- seq(0, 6, length = 1000)
+y <- df(x, df1, df2)
+
+# Plot F distribution curve
+plot(x, y, type = "l", lwd = 2,
+     main = "F Distribution with Rejection Regions",
+     xlab = "F value",
+     ylab = "Density")
+
+# Shade left rejection region
+x_left <- seq(0, f_lower, length = 1000)
+y_left <- df(x_left, df1, df2)
+
+polygon(c(0, x_left, f_lower),
+        c(0, y_left, 0),
+        col = "red")
+
+# Shade right rejection region
+x_right <- seq(f_upper, 6, length = 1000)
+y_right <- df(x_right, df1, df2)
+
+polygon(c(f_upper, x_right, 6),
+        c(0, y_right, 0),
+        col = "red")
+
+# Draw critical value lines
+abline(v = f_lower, lty = 2, lwd = 2)
+abline(v = f_upper, lty = 2, lwd = 2)
+
+# Draw observed F statistic
+abline(v = f_cal, col = "blue", lwd = 2)
+
+# Add legend
+legend("topright",
+       legend = c("Rejection Region", "Critical Values", "F Statistic"),
+       col = c("red", "black", "blue"),
+       lwd = 2,
+       lty = c(1,2,1))
+
+############################################################
+# 1. CHI-SQUARE TEST OF INDEPENDENCE
+############################################################
+
+# Create contingency table
+data1 <- matrix(c(40,60,20,80), nrow=2, byrow=TRUE)
+
+# Assign row and column names
+rownames(data1) <- c("Smokers", "NonSmokers")
+colnames(data1) <- c("LungDisease", "NoLungDisease")
+
+# Display table
+data1
+
+# Perform Chi-square test (without Yates correction)
+test1 <- chisq.test(data1, correct = FALSE)
+test1
+
+############################################################
+# DECISION USING CRITICAL VALUE METHOD
+############################################################
+
+# Extract degrees of freedom
+df1 <- test1$parameter
+
+# Compute critical value at alpha = 0.05
+critical1 <- qchisq(0.95, df1)
+
+cat("\nCritical Value =", critical1, "\n")
+
+# Decision rule
+if(test1$statistic > critical1){
+  cat("Decision: Reject H0 (Variables are associated)\n")
+} else {
+  cat("Decision: Fail to Reject H0 (No association)\n")
+}
+
+############################################################
+# VISUALIZATION
+############################################################
+
+# Side-by-side bar plot
+barplot(data1,
+        beside = TRUE,
+        col = c("steelblue", "tomato"),
+        legend = rownames(data1),
+        main = "Smoking vs Lung Disease",
+        ylab = "Frequency")
+
+# Mosaic plot (shows relationship visually)
+mosaicplot(data1,
+           color = TRUE,
+           main = "Mosaic Plot: Smoking & Lung Disease")
+
+# Association plot (deviation from independence)
+assocplot(data1,
+          main = "Association Plot: Smoking & Lung Disease")
+
+
+############################################################
+# 2. CHI-SQUARE TEST OF INDEPENDENCE
+# (Gender vs Shopping Preference)
+############################################################
+
+# Create contingency table
+data2 <- matrix(c(30,50,40,30), nrow=2, byrow=TRUE)
+
+# Assign names
+rownames(data2) <- c("Male", "Female")
+colnames(data2) <- c("Online", "Offline")
+
+# Display table
+data2
+
+# Perform Chi-square test
+test2 <- chisq.test(data2, correct = FALSE)
+test2
+
+############################################################
+# DECISION USING CRITICAL VALUE METHOD
+############################################################
+
+# Degrees of freedom
+df2 <- test2$parameter
+
+# Critical value
+critical2 <- qchisq(0.95, df2)
+
+cat("\nCritical Value =", critical2, "\n")
+
+# Decision rule
+if(test2$statistic > critical2){
+  cat("Decision: Reject H0 (Variables are associated)\n")
+} else {
+  cat("Decision: Fail to Reject H0 (No association)\n")
+}
+
+############################################################
+# VISUALIZATION
+############################################################
+
+# Side-by-side bar plot
+barplot(data2,
+        beside = TRUE,
+        col = c("purple", "orange"),
+        legend = rownames(data2),
+        main = "Gender vs Shopping Preference",
+        ylab = "Frequency")
+
+# Mosaic plot
+mosaicplot(data2,
+           color = TRUE,
+           main = "Mosaic Plot: Gender & Preference")
+
+# Association plot
+assocplot(data2,
+          main = "Association Plot: Gender & Preference")
+
+############################################################
+# 1. SIGN TEST (NON-PARAMETRIC TEST FOR MEDIAN)
+############################################################
+
+# Given data
+data <- c(12,15,18,20,22,24,27)
+M0 <- 20           # Hypothesized median
+alpha <- 0.05      # Significance level
+
+# Remove ties (values equal to M0)
+signs <- sign(data - M0)
+signs <- signs[signs != 0]
+
+# Compute test statistic (number of positive signs)
+S <- sum(signs > 0)
+
+# Sample size after removing ties
+n <- length(signs)
+
+# Compute p-value (two-tailed binomial test)
+p_value <- 2 * pbinom(min(S, n-S), n, 0.5)
+
+# Display results
+cat("Number of positive signs:", S, "\n")
+cat("Sample size (without ties):", n, "\n")
+cat("p-value:", p_value, "\n")
+
+############################################################
+# DECISION RULE
+############################################################
+
+if(p_value < alpha){
+  cat("Conclusion: Reject H0\n")
+  cat("The population median is significantly different from", M0)
+} else {
+  cat("Conclusion: Fail to Reject H0\n")
+  cat("No significant difference from median", M0)
+}
+
+############################################################
+# VISUALIZATION: BINOMIAL DISTRIBUTION
+############################################################
+
+# Example values for visualization
+S <- 3
+n <- 6
+
+# Compute probabilities
+x <- 0:n
+prob <- dbinom(x, n, 0.5)
+
+# Barplot
+barplot(prob, names.arg = x,
+        main = "Binomial Distribution for Sign Test",
+        xlab = "Number of Positive Signs",
+        ylab = "Probability")
+
+############################################################
+# VISUALIZATION: SIGN TEST GRAPH
+############################################################
+
+# Scatter plot of observations
+plot(data,
+     pch = 19,
+     main = "Sign Test Visualization",
+     xlab = "Observation",
+     ylab = "Value")
+
+# Add hypothesized median line
+abline(h = M0, lty = 2)
+
+############################################################
+# VISUALIZATION: SIGN DISTRIBUTION
+############################################################
+
+# Count positive and negative signs
+pos <- sum(signs > 0)
+neg <- sum(signs < 0)
+
+counts <- c(pos, neg)
+
+# Pie chart
+pie(counts,
+    labels = c("Positive", "Negative"),
+    main = "Sign Distribution")
+
+############################################################
+# VISUALIZATION: DOT CHART
+############################################################
+
+dotchart(data,
+         main = "Dotchart for Sign Test Data",
+         xlab = "Values")
+
+# Median reference line
+abline(v = M0, lty = 2)
+
+
+############################################################
+# 2. WILCOXON SIGNED-RANK TEST (PAIRED DATA)
+############################################################
+
+# Before and After data
+before <- c(40,42,45,47,50)
+after  <- c(44,41,46,49,54)
+
+# Perform Wilcoxon signed-rank test
+test <- wilcox.test(after, before, paired = TRUE, exact = TRUE)
+test
+
+############################################################
+# DECISION RULE
+############################################################
+
+if(test$p.value < 0.05){
+  cat("Reject H0: Significant difference exists.")
+} else {
+  cat("Fail to Reject H0: No significant difference.")
+}
+
+############################################################
+# VISUALIZATION: BEFORE VS AFTER SCATTER PLOT
+############################################################
+
+plot(before, after,
+     pch = 19,
+     xlab = "Before",
+     ylab = "After",
+     main = "Before vs After Comparison")
+
+# Reference line (no change line)
+abline(0, 1, lty = 2)
+
+############################################################
+# VISUALIZATION: BOX PLOT
+############################################################
+
+boxplot(before, after,
+        names = c("Before", "After"),
+        main = "Comparison using Wilcoxon Test")
+
+############################################################
+# VISUALIZATION: DIFFERENCE DOT CHART
+############################################################
+
+# Compute differences
+d <- after - before
+
+dotchart(d,
+         main = "Differences for Wilcoxon Signed-Rank Test",
+         xlab = "Difference")
+
+# Reference line at zero
+abline(v = 0, lty = 2)
+
+```r id="n4x7kq"
+############################################################
+# USING BSDA PACKAGE FOR STATISTICAL TESTS
+############################################################
+
+# Install and load BSDA package
+install.packages("BSDA")   # Run only once
+library(BSDA)
+
+############################################################
+# 1. Z TEST (TWO-SAMPLE USING SUMMARY DATA)
+############################################################
+
+# zsum.test(x1_mean, x1_sd, n1, x2_mean, x2_sd, n2)
+zsum.test(42, 8, 75, 36, 6, 50, mu = 0, conf.level = 0.96)
+
+
+############################################################
+# 2. t TEST (TWO-SAMPLE USING SUMMARY DATA)
+############################################################
+
+# Equal variance assumption
+tsum.test(3.11, 0.771, 12,
+          2.04, 0.448, 10,
+          var.equal = TRUE,
+          conf.level = 0.90)
+
+############################################################
+# 3. ONE-SAMPLE t TEST
+############################################################
+
+# Sample data
+x = c(1.01,0.97,1.03,1.04,0.99,0.98,0.99,1.01,1.03)
+
+# Perform t-test
+t.test(x, conf.level = 0.99)
+
+############################################################
+# 4. CONFIDENCE INTERVAL USING SIMULATION
+############################################################
+
+# CIsim(mean, sd, n, number of simulations)
+CIsim(50, 20, 100, 5, conf.level = 0.95)
+
+############################################################
+# 5. t TEST (UNEQUAL VARIANCE)
+############################################################
+
+tsum.test(3.84, 3.07, 15,
+          1.49, 0.8, 12,
+          var.equal = FALSE,
+          conf.level = 0.95)
+
+############################################################
+# 6. PROPORTION TEST
+############################################################
+
+prop.test(x = c(75, 80),
+          n = c(1500, 2000),
+          conf.level = 0.90,
+          correct = FALSE)
+
+############################################################
+# 7. CONFIDENCE INTERVAL (MANUAL USING t DISTRIBUTION)
+############################################################
+
+# Load dataset
+data(lake)
+
+# Sample statistics
+n = length(lake)
+xbar = mean(lake)
+s = sd(lake)
+alpha = 0.05
+
+# Critical t value
+t_crit = qt(1 - alpha/2, df = n-1)
+t_crit
+
+# Confidence Interval
+CI_95 = xbar + c(-1,1) * t_crit * s / sqrt(n)
+CI_95
+
+############################################################
+# BASIC DATA VISUALIZATION
+############################################################
+
+# Summary of dataset
+summary(cars)
+
+# Barplot
+x = c("A","B","C","D")
+y = c(2,4,6,8)
+barplot(y, names.arg = x, col = "blue")
+
+# Alternative barplot
+barplot(y, x)
+
+# Barplot using dataset
+barplot(table(mtcars$cyl),
+        main = "No of Cylinders",
+        col = "red")
+
+############################################################
+# BOXPLOT
+############################################################
+
+boxplot(mpg ~ gear, data = mtcars,
+        col = c("lightgreen","green","darkgreen"),
+        xlab = "Number of Gears",
+        ylab = "Miles per Gallon")
+
+############################################################
+# HISTOGRAM
+############################################################
+
+hist(mtcars$mpg, col = "yellow")
+
+hist(mtcars$mpg,
+     col = "green",
+     breaks = 10,
+     border = "red")
+
+############################################################
+# DENSITY PLOT
+############################################################
+
+den = density(mtcars$mpg)
+den
+
+plot(den, col = "red")
+
+############################################################
+# PIE CHART
+############################################################
+
+pie(table(mtcars$gear),
+    main = "Gears",
+    col.main = "darkgreen")
+
+############################################################
+# CHI-SQUARE GOODNESS OF FIT TEST
+############################################################
+
+# Observed frequencies
+observed = c(8,9,10,11,12,10)
+
+# Expected frequencies (equal probability)
+expected = rep(sum(observed)/6, 6)
+
+# Perform Chi-square test
+test1 = chisq.test(x = observed, p = rep(1/6,6))
+print(test1)
+
+# Decision rule
+alpha = 0.05
+if(test1$p.value < alpha){
+  print("Reject H0: Die is not fair")
+} else {
+  print("Accept H0: Die may be fair")
+}
+
+############################################################
+# VISUALIZATION OF CHI-SQUARE DISTRIBUTION
+############################################################
+
+x = seq(0, 20, 0.1)
+y = dchisq(x, df = 5)
+
+plot(x, y, type = "l", lwd = 2,
+     main = "Chi-square Distribution (df=5)",
+     ylab = "Density",
+     xlab = "Chi-square Value")
+
+# Mark observed statistic
+abline(v = test1$statistic, col = "red", lwd = 2)
+
+############################################################
+# CHI-SQUARE TEST OF INDEPENDENCE
+############################################################
+
+# Create contingency table
+data = matrix(c(30,20,25,25), nrow = 2, byrow = TRUE)
+
+rownames(data) = c("Male","Female")
+colnames(data) = c("Prod A","Prod B")
+
+print(data)
+
+# Perform Chi-square test
+test2 = chisq.test(data)
+test2
+
+# Decision rule
+if(test2$p.value < alpha){
+  print("Reject H0")
+} else {
+  print("Accept H0")
+}
+
+############################################################
+# VISUALIZATION FOR CHI-SQUARE TEST
+############################################################
+
+x = seq(0, 10, 0.1)
+y = dchisq(x, df = 1)
+
+plot(x, y, type = "l", lwd = 2,
+     main = "Chi-square Distribution (df=1)",
+     xlab = "Chi-square Value",
+     ylab = "Density")
+
+# Mark observed statistic
+abline(v = test2$statistic, col = "blue", lwd = 2)
+
+############################################################
+# 1. KRUSKAL–WALLIS TEST (3 GROUPS)
+############################################################
+
+# Given data for three independent groups
+A <- c(12, 15, 14, 10, 13)
+B <- c(18, 20, 17, 22, 19)
+C <- c(25, 27, 26, 24, 28)
+
+# Combine all observations
+values <- c(A, B, C)
+
+# Create grouping factor
+group <- factor(c(rep("A", length(A)),
+                  rep("B", length(B)),
+                  rep("C", length(C))))
+
+# Perform Kruskal–Wallis test (non-parametric ANOVA)
+kruskal.test(values ~ group)
+
+############################################################
+# VISUALIZATION: BOXPLOT
+############################################################
+
+boxplot(values ~ group,
+        main = "Kruskal-Wallis Test: Boxplot",
+        xlab = "Groups",
+        ylab = "Values")
+
+############################################################
+# VISUALIZATION: MEAN RANK PLOT
+############################################################
+
+# Compute ranks of all values
+ranks <- rank(values)
+
+# Compute mean rank for each group
+mean_ranks <- tapply(ranks, group, mean)
+
+# Plot mean ranks
+plot(mean_ranks,
+     type = "b",
+     pch = 19,
+     xlab = "Group",
+     ylab = "Mean Rank",
+     main = "Mean Rank Comparison")
+
+############################################################
+# VISUALIZATION: DENSITY PLOT
+############################################################
+
+plot(density(A), lwd = 2, main = "Density Comparison")
+lines(density(B), lwd = 2)
+lines(density(C), lwd = 2)
+
+legend("topleft",
+       legend = c("A", "B", "C"),
+       lwd = 2)
+
+############################################################
+# POST-HOC TEST: DUNN TEST
+############################################################
+
+# Install package (run once)
+install.packages("FSA")
+
+# Load package
+library(FSA)
+
+# Perform Dunn test for pairwise comparison
+dunnTest(values ~ group, method = "bonferroni")
+
+
+############################################################
+# ==========================================================
+# 2. KRUSKAL–WALLIS TEST (4 GROUPS)
+# ==========================================================
+############################################################
+
+# Data for four groups
+A <- c(65, 70, 68, 72, 66)
+B <- c(75, 78, 74, 77, 76)
+C <- c(80, 82, 85, 81, 83)
+D <- c(60, 62, 58, 61, 59)
+
+# Combine data
+values <- c(A, B, C, D)
+
+# Group labels
+group <- factor(c(rep("A", length(A)),
+                  rep("B", length(B)),
+                  rep("C", length(C)),
+                  rep("D", length(D))))
+
+############################################################
+# BASIC SUMMARY
+############################################################
+
+cat("Summary of Data:\n")
+print(tapply(values, group, summary))
+
+############################################################
+# KRUSKAL–WALLIS TEST
+############################################################
+
+kw_result <- kruskal.test(values ~ group)
+
+cat("\nKruskal-Wallis Test Result:\n")
+print(kw_result)
+
+############################################################
+# VISUALIZATION 1: BOXPLOT
+############################################################
+
+boxplot(values ~ group,
+        main = "Boxplot for 4 Groups",
+        xlab = "Groups",
+        ylab = "Scores")
+
+############################################################
+# VISUALIZATION 2: STRIPCHART
+############################################################
+
+stripchart(values ~ group,
+           vertical = TRUE,
+           method = "jitter",
+           pch = 19,
+           main = "Stripchart for 4 Groups")
+
+############################################################
+# VISUALIZATION 3: MEAN RANK PLOT
+############################################################
+
+# Compute ranks
+ranks <- rank(values)
+
+# Mean rank per group
+mean_ranks <- tapply(ranks, group, mean)
+
+plot(mean_ranks,
+     type = "b",
+     pch = 19,
+     xlab = "Group",
+     ylab = "Mean Rank",
+     main = "Mean Rank Comparison")
+
+############################################################
+# VISUALIZATION 4: DENSITY PLOT
+############################################################
+
+plot(density(A), lwd = 2, main = "Density Comparison")
+lines(density(B), lwd = 2)
+lines(density(C), lwd = 2)
+lines(density(D), lwd = 2)
+
+legend("topright",
+       legend = c("A", "B", "C", "D"),
+       lwd = 2)
+
+############################################################
+# POST-HOC TEST: DUNN TEST
+############################################################
+
+# Load package
+library(FSA)
+
+cat("\nPost-hoc Dunn Test:\n")
+print(dunnTest(values ~ group, method = "bonferroni"))
+
+############################################################
+# DECISION & INTERPRETATION
+############################################################
+
+alpha <- 0.05
+p_value <- kw_result$p.value
+
+cat("\nFinal Conclusion:\n")
+
+if (p_value < alpha) {
+  cat("p-value =", p_value, "<", alpha, "\n")
+  cat("Reject H0: Significant difference among groups.\n")
+} else {
+  cat("p-value =", p_value, ">=", alpha, "\n")
+  cat("Fail to Reject H0: No significant difference.\n")
+}
